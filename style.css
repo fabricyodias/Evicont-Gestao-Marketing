@@ -1522,3 +1522,251 @@ table.tasks .task-sub {
     from { opacity: 0; transform: translateY(-20px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
+/* ====================================================
+   v0.2 — COMPONENTES NOVOS
+   ==================================================== */
+
+.count-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Tabela com rolagem horizontal em telas estreitas */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap table.tasks {
+  min-width: 780px;
+}
+
+/* Separador de seção dentro dos formulários */
+.form-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 2px;
+}
+
+.form-sep span {
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.modal.wide {
+  width: min(820px, 94vw);
+}
+
+.modal-foot .foot-spacer {
+  flex: 1;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.day-list .recent-item {
+  cursor: pointer;
+}
+
+.day-list .recent-item:hover {
+  background: var(--beige-2);
+}
+
+/* Botão desfazer no toast */
+.toast .undo {
+  background: transparent;
+  border: 1px solid rgba(250, 248, 245, .35);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.toast .undo:hover {
+  background: rgba(250, 248, 245, .15);
+}
+
+/* Eventos do calendário */
+.cal-cell .ev {
+  cursor: pointer;
+}
+
+.cal-cell .ev:hover {
+  filter: brightness(.96);
+}
+
+.cal-cell .ev.publicado {
+  opacity: .62;
+  text-decoration: line-through;
+}
+
+.cal-cell .ev.more {
+  background: transparent;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Rodapé dos cards de ideia */
+.idea-card .ifoot {
+  align-items: center;
+}
+
+.idea-card .meta-quadro {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Nota do funil */
+.funnel-note {
+  margin-top: 26px;
+  padding: 12px 14px;
+  background: var(--orange-soft);
+  border-left: 3px solid var(--orange);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Acessibilidade: foco visível */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ====================================================
+   RESPONSIVO
+   ==================================================== */
+
+@media (max-width: 1100px) {
+  .grid-stats { grid-template-columns: repeat(2, 1fr); }
+  .grid-two,
+  .report-grid { grid-template-columns: 1fr; }
+  .insight-strip { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .ideas-grid { grid-template-columns: repeat(2, 1fr); }
+  main { padding: 32px 28px 60px; }
+}
+
+@media (max-width: 860px) {
+  #login {
+    position: static;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+  #login .left { padding: 40px 28px; }
+  #login .right { padding: 40px 28px 60px; }
+  #login .hero h1 { font-size: 38px; }
+
+  #app { grid-template-columns: 1fr; }
+
+  aside {
+    position: sticky;
+    top: 0;
+    height: auto;
+    z-index: 40;
+    padding: 14px 0 10px;
+  }
+  aside .brand { padding: 0 18px 12px; }
+  aside nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 12px 4px;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  aside nav::-webkit-scrollbar { display: none; }
+  aside nav .section-label { display: none; }
+  aside nav button { white-space: nowrap; padding: 9px 14px; }
+  aside .user {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  aside .user .info { display: none; }
+
+  main { padding: 24px 18px 56px; }
+  .topbar { align-items: flex-start; margin-bottom: 24px; }
+  .topbar .title h1 { font-size: 32px; }
+  .topbar .actions { width: 100%; }
+  .topbar .actions .btn { flex: 1; justify-content: center; }
+
+  .toolbar input[type=search],
+  .toolbar select { min-width: 0; flex: 1 1 140px; }
+
+  .cal-cell { min-height: 78px; padding: 5px; }
+  .cal-cell .num { width: 22px; height: 22px; font-size: 11px; }
+  .cal-cell .ev { font-size: 9px; padding: 2px 4px; }
+  .cal-week-row .wd { padding: 8px 4px; font-size: 9px; letter-spacing: .1em; }
+
+  /* O rótulo lateral do funil não cabe fora do container em telas estreitas */
+  .funnel-wrap { padding: 24px 6px; }
+  .funnel-info {
+    position: static;
+    width: auto;
+    text-align: center;
+    display: none;
+  }
+  .funnel-stage span::after {
+    content: " (" attr(data-val) ")";
+  }
+  .funnel-detail { display: none; }
+  .conversion-rate { bottom: -10px; font-size: 9px; }
+
+  .modal { padding: 22px; border-radius: 14px 14px 0 0; }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot .btn { flex: 1; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .grid-stats { grid-template-columns: 1fr; }
+  .insight-strip { grid-template-columns: 1fr; padding: 24px; }
+  .ideas-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .topbar .title h1 { font-size: 28px; }
+  .toast { left: 16px; right: 16px; bottom: 16px; }
+}
