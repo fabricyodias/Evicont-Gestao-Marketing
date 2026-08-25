@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EVICONT · Plataforma de Marketing</title>
   <meta name="description" content="Central de marketing da EVICONT — tarefas, calendário editorial, ideias e relatórios.">
   <meta name="author" content="EVICONT Contabilidade">
@@ -48,7 +48,7 @@
         <span class="arrow">→</span>
       </button>
     </form>
-    <div class="hint">Este é um protótipo — qualquer senha funciona. Seu nome será salvo para identificar suas demandas no sistema.</div>
+    <div class="hint">Protótipo local: os dados ficam salvos apenas neste navegador e a senha ainda não é validada em servidor. Seu nome identifica suas demandas no sistema.</div>
   </div>
 </div>
 
@@ -101,7 +101,7 @@
       <div class="topbar">
         <div class="title">
           <div class="crumb"><span class="dot"></span><span>VISÃO GERAL</span></div>
-          <h1 class="serif">Bom dia, <span id="dashName">Fabricyo</span>.</h1>
+          <h1 class="serif"><span id="dashGreeting">Bom dia</span>, <span id="dashName">Fabricyo</span>.</h1>
           <div style="color:var(--muted);font-size:13px;margin-top:6px" id="dashDate"></div>
         </div>
         <div class="actions">
@@ -183,8 +183,9 @@
           <option>Estratégia</option>
           <option>Análise</option>
         </select>
+        <select id="taskQuadroFilter"><option value="">Todos os quadros</option></select>
         <div class="spacer"></div>
-        <span id="taskCount" style="font-size:12px;color:var(--muted)"></span>
+        <span id="taskCount" class="count-label"></span>
       </div>
 
       <div id="taskTableWrap"></div>
@@ -207,6 +208,13 @@
             Agendar postagem
           </button>
         </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="calPlatFilter"><option value="">Todas as plataformas</option></select>
+        <select id="calQuadroFilter"><option value="">Todos os quadros</option></select>
+        <div class="spacer"></div>
+        <span id="calCount" class="count-label"></span>
       </div>
 
       <div class="cal-head">
@@ -253,8 +261,9 @@
           <option>Campanha</option>
           <option>Newsletter</option>
         </select>
+        <select id="ideaQuadroFilter"><option value="">Todos os quadros</option></select>
         <div class="spacer"></div>
-        <span id="ideaCount" style="font-size:12px;color:var(--muted)"></span>
+        <span id="ideaCount" class="count-label"></span>
       </div>
 
       <div id="ideasWrap"></div>
@@ -290,7 +299,8 @@
           <div id="funnelWrap"></div>
         </div>
         <div class="chart-box">
-          <h3 class="serif">Dica Estratégica</h3>
+          <h3 class="serif">Leitura do período</h3>
+          <div class="sub">O que os números estão dizendo</div>
           <div id="strategyAdvice" style="font-size:14px; line-height:1.6; color:var(--ink-2); padding: 10px 0;"></div>
         </div>
       </div>
@@ -318,6 +328,19 @@
           <h3 class="serif">Postagens por tipo</h3>
           <div class="sub">Mix de formatos publicados</div>
           <div class="canvas-wrap"><canvas id="chartPostType"></canvas></div>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="chart-box tall">
+          <h3 class="serif">Ritmo por quadro</h3>
+          <div class="sub">Quantas postagens cada quadro rendeu no período</div>
+          <div class="canvas-wrap"><canvas id="chartQuadro"></canvas></div>
+        </div>
+        <div class="chart-box tall">
+          <h3 class="serif">Entregas por responsável</h3>
+          <div class="sub">Tarefas concluídas por pessoa</div>
+          <div class="canvas-wrap"><canvas id="chartResp"></canvas></div>
         </div>
       </div>
     </section>
