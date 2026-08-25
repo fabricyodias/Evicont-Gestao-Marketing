@@ -1,9 +1,9 @@
-[README.md](https://github.com/user-attachments/files/28395797/README.md)
+[README (1).md](https://github.com/user-attachments/files/31434280/README.1.md)
 # EVICONT · Plataforma de Marketing
 
 Central de gestão do marketing da **EVICONT Contabilidade** — tarefas, calendário editorial, banco de ideias e relatórios de produtividade em um lugar só.
 
-[![Status](https://img.shields.io/badge/status-prot%C3%B3tipo-orange)]()
+[![Status](https://img.shields.io/badge/status-prot%C3%B3tipo%20v0.2-orange)]()
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-1A1A1A)]()
 [![License](https://img.shields.io/badge/license-Proprietary-7A726A)]()
 
@@ -11,13 +11,14 @@ Central de gestão do marketing da **EVICONT Contabilidade** — tarefas, calend
 
 ## ✦ Funcionalidades
 
-- **Login** com identificação do usuário (cosmético neste protótipo).
-- **Dashboard** com KPIs operacionais, próximos prazos e postagens da semana.
-- **Tarefas** — gestão completa de demandas com modelo de impacto (meta, motivo, contribuição, stakeholders, prazos).
-- **Calendário editorial** — visão mensal das postagens por plataforma e tipo.
-- **Banco de Ideias** — cards categorizados com função "virar tarefa" em um clique.
-- **Relatórios** — 4 gráficos interativos (status, produção mensal, áreas, tipos de postagem) com filtro por período.
-- **Exportação `.xlsx`** — tarefas, calendário e relatórios consolidados.
+- **Login** com identificação do usuário. Ainda **não é autenticação real** — a senha não é validada em servidor e serve só para o fluxo de entrada.
+- **Dashboard** com KPIs operacionais, prazos dos próximos 7 dias (mais o que já está atrasado) e postagens da semana. Clicar em qualquer item abre a edição.
+- **Tarefas** — gestão completa de demandas com modelo de impacto (meta, motivo, contribuição, envolvidos), quadro, filtros por status, prioridade, área e quadro, e exclusão com desfazer.
+- **Calendário editorial** — visão mensal com filtro por plataforma e quadro; clicar num dia agenda, clicar numa postagem edita.
+- **Banco de Ideias** — cards com busca, filtro por categoria e quadro, e **"virar tarefa"** em um clique (opcionalmente arquivando a ideia).
+- **Relatórios** — funil editorial, leitura automática do período e 6 gráficos (status, produção mensal, área, formato, quadro, responsável) com filtro de período.
+- **Exportação `.xlsx`** — tarefas (respeitando os filtros ativos), calendário e relatório consolidado em 5 abas.
+- **Responsivo** e com foco de teclado visível.
 
 ## ✦ Stack
 
@@ -31,58 +32,59 @@ Central de gestão do marketing da **EVICONT Contabilidade** — tarefas, calend
 
 ## ✦ Estrutura
 
+Arquivos na raiz — é o que o `index.html` referencia:
+
 ```
 .
-├── index.html              # Estrutura da aplicação
-├── css/
-│   └── style.css           # Identidade visual EVICONT
-├── js/
-│   └── app.js              # Lógica completa (state, views, persistência)
-├── data/
-│   └── notion-data.js      # Dados importados do Notion (seed inicial)
+├── index.html         # Estrutura da aplicação
+├── style.css          # Identidade visual EVICONT
+├── app.js             # Lógica completa (state, views, persistência)
+├── notion-data.js     # Dados importados do Notion (seed inicial)
 └── README.md
 ```
 
+## ✦ Modelo de dados
+
+**Tarefa:** `titulo`, `area`, `quadro`, `responsavel`, `status`, `prioridade`, `prazo`, `dataConclusao`, `meta`, `motivo`, `contribuicao`, `stakeholders`, `observacoes`, `feedback` (link).
+
+**Postagem:** `titulo`, `data`, `plataforma`, `tipo`, `status`, `quadro`, `etapa` (Atração / Consideração / Conversão), `link`, `observacoes`.
+
+**Ideia:** `titulo`, `categoria`, `quadro`, `descricao`.
+
+O campo **`etapa`** é o que alimenta o funil dos relatórios. Postagens sem etapa aparecem como pendentes de classificação — o funil avisa quantas são.
+
 ## ✦ Importação do Notion
 
-O arquivo `data/notion-data.js` contém **73 itens** importados do workspace EVICONT do Notion:
+O arquivo `notion-data.js` contém **73 itens** importados do workspace EVICONT:
 
 - **25 tarefas** (base "Tarefas Diárias")
 - **23 postagens** (base "Calendário de Conteúdo")
 - **25 ideias** (base "Ideias Prontas")
 
-Cada item importado mantém o **link de origem do Notion** no campo de feedback (tarefas), link (postagens) ou descrição (ideias).
-
 **Última sincronização:** 29/05/2026
 
-Para reimportar dados atualizados do Notion, substitua o arquivo `data/notion-data.js` e abra o app no navegador com `localStorage` limpo (Ctrl+Shift+Del → "Dados de sites").
+O seed roda **uma única vez**, controlado pela chave `evicont:seeded` no `localStorage`. Para reimportar: substitua o `notion-data.js` e remova essa chave (console do navegador: `localStorage.removeItem('evicont:seeded')`), depois recarregue.
 
 ## ✦ Como rodar localmente
 
-Não precisa de servidor — é um site estático:
-
 ```bash
-# Clone o repositório
 git clone https://github.com/evicontcontabil-tech/Gestao-do-Marketing.git
 cd Gestao-do-Marketing
-
-# Abra o index.html no navegador (Chrome, Edge ou Firefox)
+python3 -m http.server 8000   # acesse http://localhost:8000
 ```
 
-Ou, com Python instalado, sobe um servidor local:
-
-```bash
-python3 -m http.server 8000
-# Acesse http://localhost:8000
-```
+Abrir o `index.html` direto pelo `file://` também funciona.
 
 ## ✦ Publicação (GitHub Pages)
 
-1. No GitHub, abra **Settings → Pages**.
-2. Em **Source**, selecione `Deploy from a branch`.
-3. Branch: `main` · Pasta: `/ (root)` · Salvar.
-4. Em ~1 minuto o site fica disponível em
-   `https://evicontcontabil-tech.github.io/Gestao-do-Marketing/`
+1. **Settings → Pages**
+2. **Source:** `Deploy from a branch`
+3. Branch `main` · pasta `/ (root)` · Salvar
+4. Fica em `https://evicontcontabil-tech.github.io/Gestao-do-Marketing/`
+
+## ✦ Limitação importante
+
+Os dados vivem no `localStorage` de **cada navegador**. Duas pessoas que abrirem o site têm bases separadas e independentes: concluir uma tarefa não aparece para ninguém mais. Enquanto for uso individual, tudo bem — para uso em equipe, o backend é pré-requisito, não melhoria.
 
 ## ✦ Identidade visual
 
@@ -99,10 +101,26 @@ python3 -m http.server 8000
 - [x] Protótipo funcional com persistência local
 - [x] Identidade visual EVICONT aplicada
 - [x] Exportação `.xlsx` (Tarefas, Calendário, Relatório)
+- [x] Funil editorial baseado na etapa da postagem
+- [x] Ideia → tarefa em um clique
+- [x] Layout responsivo
 - [ ] Backend real com autenticação (Supabase)
 - [ ] Multi-usuário (equipe EVICONT)
 - [ ] Integração com APIs do Instagram e YouTube
 - [ ] Notificações de prazo
+
+## ✦ Changelog
+
+### v0.2
+- Corrigido: salvar ideia quebrava (`fd` não declarado).
+- Corrigido: calendário exibia postagens um dia antes no fuso do Brasil (`toISOString` → data local).
+- Corrigido: navegação de mês pulava meses quando a data corrente era dia 29–31.
+- Corrigido: a tela de login era ignorada por um usuário demo criado na inicialização.
+- Corrigido: o seed do Notion se repetia sempre que a lista de tarefas ficava vazia.
+- Adicionado: exportação XLSX (3 botões), 6 gráficos, filtro de período, leitura automática do período.
+- Adicionado: editar/excluir postagens e ideias, desfazer exclusão, campos do modelo de impacto, quadro em tarefas/postagens/ideias.
+- Alterado: o funil deixou de contar tarefas por área e passou a medir o mix editorial por etapa da jornada.
+- Adicionado: responsividade, foco de teclado visível, fechar modal com ESC e clique fora, estados vazios.
 
 ## ✦ Sobre
 
